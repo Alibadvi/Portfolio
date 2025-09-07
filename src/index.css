@@ -186,3 +186,12 @@ h1 {
 }
 
 
+/* Utilities */
+@layer utilities {
+  .marquee { @apply relative w-screen max-w-full h-[206px] overflow-x-hidden; }
+  .track { @apply absolute whitespace-nowrap; }
+  .track > h1 { @apply my-5 text-[6rem] uppercase; -webkit-text-fill-color: rgba(255,255,255,0); -webkit-text-stroke-width: 2px; -webkit-text-stroke-color: #fff; }
+
+  .button { @apply px-0 py-[0.3em] flex overflow-hidden whitespace-nowrap text-white border rounded-3xl text-[2.5rem] uppercase cursor-pointer; }
+  .button:hover > span { animation: marquee 2s linear infinite; }
+}
