@@ -2,7 +2,6 @@
 import * as React from "react";
 import bg1 from "../assets/6.webp";
 import star from "../assets/sun-svgrepo-com.png";
-import idehHost from "../assets/3.jpg";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
@@ -249,8 +248,8 @@ function LandingPage() {
                 </p>
 
                 <img
-                  src={idehHost}
-                  alt="project showcase"
+                  src={projects[0].image}
+                  alt={projects[0].alt}
                   loading="lazy"
                   decoding="async"
                   className="rounded-2xl border border-white/10 mt-6 w-full object-cover"
@@ -287,7 +286,7 @@ function LandingPage() {
           data-color="light"
         >
           <div className="w-full flex items-center justify-start h-fit">
-            <h1 className="font-anton text-white text-3xl">Selected cases</h1>
+            <h1 className="font-anton text-white text-3xl">Selected work</h1>
           </div>
 
           {projects.map((p, index) => (
@@ -295,6 +294,7 @@ function LandingPage() {
               key={p.id}
               title={p.title}
               role={p.role}
+              description={p.description}
               href={p.href}
               image={p.image}
               alt={p.alt}
@@ -364,9 +364,9 @@ function LandingPage() {
                 whileInView={{ opacity: 1, x: 0, transition: { duration: 1, delay: 1.0 } }}
                 className="flex flex-wrap gap-4 md:gap-8 items-center mt-8 md:mt-10 pb-10"
               >
-                <p className="font-anton text-white text-base md:text-2xl whitespace-nowrap">Are you minding a project?</p>
+                <p className="font-anton text-white text-base md:text-2xl whitespace-nowrap">Have a project in mind?</p>
                 <a
-                  href="mailto: alibadvi96@gmail.com"
+                  href="mailto:alibadvi96@gmail.com"
                   className="inline-flex items-center justify-center rounded-xl bg-gray-200 text-gray-800 font-anton
                            h-12 px-6 shadow hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-white/60"
                 >
@@ -385,9 +385,9 @@ function LandingPage() {
                     LinkedIn
                   </a>
                   <a target="_blank" rel="noreferrer" href="https://github.com/Alibadvi" className="text-white hover:text-gray-300">
-                    Github
+                    GitHub
                   </a>
-                  <a className="text-white hover:text-gray-300">CV</a>
+                  <a className="text-white hover:text-gray-300" href="mailto:alibadvi96@gmail.com?subject=CV%20request">Request CV</a>
                 </div>
               </div>
             </div>
@@ -411,7 +411,7 @@ function StatPill({ label, value }: { label: string; value: React.ReactNode }) {
 function CTA({ label, delay }: { label: string; delay: number }) {
   return (
     <MA
-      href="mailto: alibadvi96@gmail.com"
+      href="mailto:alibadvi96@gmail.com"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1, transition: { duration: 1, delay } }}
       whileHover={{ scale: 1.05 }}

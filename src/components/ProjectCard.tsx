@@ -4,13 +4,14 @@ import { motion } from 'framer-motion';
 type Props = {
     title: string;
     role: string;
+    description?: string;
     href: string;
     image: string;
     alt: string;
     reverse?: boolean;
 };
 
-export const ProjectCard: React.FC<Props> = ({ title, role, href, image, alt, reverse }) => {
+export const ProjectCard: React.FC<Props> = ({ title, role, description, href, image, alt, reverse }) => {
     return (
         <motion.div
             initial={{ x: reverse ? 50 : -50, opacity: 0 }}
@@ -37,12 +38,16 @@ export const ProjectCard: React.FC<Props> = ({ title, role, href, image, alt, re
             {/* Project Details */}
             <div className="w-full md:w-1/2 flex flex-col items-start gap-4 text-white">
                 <div>
-                    <span className="font-mikh text-base text-white/70">{role}</span>
-                    <h3 className="text-white font-anton text-4xl md:text-5xl">{title}</h3>
+                    <span className="text-sm tracking-wide text-white/75">{role}</span>
+                    <h3 className="text-white font-anton text-4xl md:text-5xl mt-2 leading-tight">{title}</h3>
                 </div>
+                {description && (
+                    <p className="max-w-prose text-base leading-relaxed text-white/80">{description}</p>
+                )}
 
                 <a
                     href={href}
+                    aria-label={`View ${title}`}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center justify-center rounded-xl bg-white/10 text-white font-anton backdrop-blur
